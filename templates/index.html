@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>LiveWatch</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+ body{font-family:system-ui,sans-serif;margin:24px;background:#f6f7f9;color:#1a1a1a}
+ h1{margin:0 0 4px} .sub{color:#666;margin-bottom:18px}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ .card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001}
+ .big{font-size:32px;font-weight:700} table{width:100%;border-collapse:collapse}
+ td,th{padding:6px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+ .up{color:#1a7f37;font-weight:600}.down{color:#c62828;font-weight:600}
+ .alert{font-size:14px;padding:4px 0;border-bottom:1px solid #eee}
+</style></head><body>
+<h1>LiveWatch</h1><div class="sub">Real-time server + website monitor (refreshes every 3 seconds)</div>
+<div class="grid">
+ <div class="card">CPU<div class="big" id="cpu">-</div></div>
+ <div class="card">Memory<div class="big" id="mem">-</div></div>
+ <div class="card">Disk<div class="big" id="disk">-</div></div>
+</div>
+<div class="card" style="margin-top:12px"><canvas id="chart" height="90"></canvas></div>
+<div class="grid" style="grid-template-columns:2fr 1fr;margin-top:12px">
+ <div class="card"><b>Websites</b><table><thead><tr><th>URL</th><th>Status</th><th>Response</th><th>DNS</th><th>SSL days</th></tr></thead><tbody id="sites"></tbody></table></div>
+ <div class="card"><b>Alerts</b><div id="alerts">No alerts yet</div></div>
+</div>
+<script>
+const chart=new Chart(document.getElementById('chart'),{type:'line',
+ data:{labels:[],datasets:[{label:'CPU %',data:[]},{label:'Memory %',data:[]}]},
+ options:{animation:false,scales:{y:{min:0,max:100}}}});
+async function tick(){
+ const s=await (await fetch('/api/state')).json(); const v=s.server;
+ if(v.time){cpu.textContent=v.cpu+'%';mem.textContent=v.mem+'%';disk.textContent=v.disk+'%';
+  const L=chart.data.labels; if(L[L.length-1]!==v.time){L.push(v.time);chart.data.datasets[0].data.push(v.cpu);chart.data.datasets[1].data.push(v.mem);
+  if(L.length>40){L.shift();chart.data.datasets.forEach(d=>d.data.shift())} chart.update();}}
+ sites.innerHTML=Object.values(s.sites).map(r=>`<tr><td>${r.url}</td><td class="${r.ok?'up':'down'}">${r.ok?'UP '+r.status:'DOWN - '+r.error}</td><td>${r.ms??'-'} ms</td><td>${r.dns??'-'}</td><td>${r.ssl_days??'-'}</td></tr>`).join('');
+ alerts.innerHTML=s.alerts.length?s.alerts.map(a=>`<div class="alert">${a.time} - ${a.message}</div>`).join(''):'No alerts yet';
+}
+tick(); setInterval(tick,3000);
+</script></body></html>
