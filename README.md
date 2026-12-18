@@ -16,13 +16,12 @@ and sends me a **Telegram alert** the moment something breaks.
 | SSL certificate | expires in less than 15 days |
 
 ## Problems I tested it with
-(Fill this in with what you actually did and saw)
 | Test | What I did | What LiveWatch showed |
 |------|-----------|-----------------------|
-| High CPU | `stress --cpu 2 --timeout 120` | |
-| Disk filling up | `fallocate -l 5G big.bin` | |
-| Site down | stopped a test site / wrong URL | |
-| DNS failure | added a fake domain | |
+| High memory | Ran it on my Windows laptop with many Chrome tabs open | Memory high alert at 92.7% |
+| High CPU | Same, while loading heavy pages | CPU high alert at 85.8%, spike on the live graph |
+| Real websites | Monitored my portfolio, GitHub and IBM | All UP 200, 240-431 ms response, DNS IPs and SSL days left shown |
+| Site down | (to do) turn off Wi-Fi for 20 seconds | |
 
 ## Run it
 ```bash
