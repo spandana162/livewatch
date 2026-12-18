@@ -33,4 +33,5 @@ python app.py             # open http://localhost:8000
 
 ## Screenshots
 ![dashboard](screenshots/dashboard.png)
-![telegram alert](screenshots/telegram.png)
+
+<!-- telegram alert screenshot coming soon -->
