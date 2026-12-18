@@ -21,7 +21,7 @@ and sends me a **Telegram alert** the moment something breaks.
 | High memory | Ran it on my Windows laptop with many Chrome tabs open | Memory high alert at 92.7% |
 | High CPU | Same, while loading heavy pages | CPU high alert at 85.8%, spike on the live graph |
 | Real websites | Monitored my portfolio, GitHub and IBM | All UP 200, 240-431 ms response, DNS IPs and SSL days left shown |
-| Site down | (to do) turn off Wi-Fi for 20 seconds | |
+| Network outage | Turned off Wi-Fi for about 20 seconds | All 3 sites DOWN with "DNS lookup failed" and alerts in the same check cycle; back to UP after Wi-Fi came back |
 
 ## Run it
 ```bash
@@ -32,5 +32,9 @@ python app.py             # open http://localhost:8000
 
 ## Screenshots
 ![dashboard](screenshots/dashboard.png)
+
+**Wi-Fi turned off - every site goes DOWN:**
+
+![sites down](screenshots/sites-down.png)
 
 <!-- telegram alert screenshot coming soon -->
